@@ -38,7 +38,7 @@ jobs:
   # release re-check (spec:AST-030 FR16, DEC-16). After its longest wait it
   # starts, as every run that is not a pull request's does.
   room:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 130
     permissions:
       actions: read
@@ -83,7 +83,7 @@ jobs:
     needs: [room]
     # A free standard runner: the same four vCPUs and 16 GB as the release
     # check's paid 4-core-ubuntu pool.
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     # About 13 minutes a pass of one leg, after about 20 of install and build;
     # a spec cut across two legs takes twice as long a pass, so ask fewer.
     # Expressions have no arithmetic, so the limit steps with `repeat`.

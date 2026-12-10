@@ -868,7 +868,7 @@ jobs:
     needs: [room, admission, heavy-ci]
     if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft && (github.event.pull_request.head.repo.full_name == github.repository || contains(github.event.pull_request.labels.*.name, 'ci:run'))) && (github.event_name != 'workflow_dispatch' && !startsWith(github.base_ref, 'release/v') && !cancelled() && needs.heavy-ci.outputs.deferred != 'true' && needs.room.outputs.full != 'true' && needs.room.outputs.superseded != 'true' && needs.admission.outputs.full != 'true') }}
     # The Next.js production build uses every core it gets.
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -1074,7 +1074,7 @@ jobs:
       fail-fast: false
       matrix:
         leg: [1]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -1272,7 +1272,7 @@ jobs:
       max-parallel: 2
       matrix:
         shard: [1, 2, 3, 4]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -1503,7 +1503,7 @@ jobs:
   build-core:
     needs: [admission, heavy-ci]
     if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft && (github.event.pull_request.head.repo.full_name == github.repository || contains(github.event.pull_request.labels.*.name, 'ci:run'))) && (!cancelled() && needs.heavy-ci.outputs.deferred != 'true' && (needs.admission.result == 'success' && (github.event_name != 'workflow_dispatch'))) }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -1607,7 +1607,7 @@ jobs:
         shard: ${{ fromJSON(needs.room.outputs.node-shards || '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]') }}
     # Vitest runs one test file per CPU beyond the first, so the 2-core runner
     # ran this suite one file at a time (~23 min). Four cores give it three.
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -1846,7 +1846,7 @@ jobs:
   node-browser-contracts:
     needs: [admission, heavy-ci]
     if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft && (github.event.pull_request.head.repo.full_name == github.repository || contains(github.event.pull_request.labels.*.name, 'ci:run'))) && (!cancelled() && needs.heavy-ci.outputs.deferred != 'true' && (needs.admission.result == 'success' && (github.event_name != 'workflow_dispatch'))) }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -2121,7 +2121,7 @@ jobs:
       # together.
       matrix:
         slice: [1, 2, 3, 4, 5, 6, 7, 8]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -2190,7 +2190,7 @@ jobs:
       # One leg per swizzle-proof.<n>.test.mjs file, as swizzle-proof.
       matrix:
         slice: [1, 2, 3, 4, 5, 6, 7, 8]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     # Every target and its Chromium render: longer than a pull request's slice.
     timeout-minutes: 30
     permissions:
@@ -2334,7 +2334,7 @@ jobs:
       matrix:
         leg: [preview, production]
         mode: [typescript, javascript]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -4117,7 +4117,7 @@ jobs:
     name: interaction-legs
     needs: [room, admission, heavy-ci, webkit-weekly-request]
     if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft && (github.event.pull_request.head.repo.full_name == github.repository || contains(github.event.pull_request.labels.*.name, 'ci:run'))) && (!cancelled() && needs.heavy-ci.outputs.deferred != 'true' && ((github.event_name != 'workflow_dispatch' || inputs.operation == 'interaction-full' && github.ref == 'refs/heads/main' || inputs.operation == 'webkit-weekly' && needs.webkit-weekly-request.result == 'success') && always() && !cancelled() && needs.room.outputs.full != 'true' && needs.room.outputs.superseded != 'true' && needs.admission.outputs.full != 'true')) }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 5
     permissions:
       contents: read
@@ -4400,7 +4400,7 @@ jobs:
       fail-fast: false
       matrix:
         leg: ${{ fromJSON(needs.interaction-legs.outputs.chromium || '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]') }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       # The heavy-suite caps read the author's pull requests and runs.
@@ -4762,7 +4762,7 @@ jobs:
       fail-fast: false
       matrix:
         leg: ${{ fromJSON(needs.interaction-legs.outputs.webkit || '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]') }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     # Playwright's own image for the version the lockfile resolves, with
     # WebKit and its system libraries already installed. Installing those on
@@ -5177,7 +5177,7 @@ jobs:
   webkit-weekly-a11y:
     needs: [webkit-weekly-request, build-storybook]
     if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.operation == 'webkit-weekly' && !cancelled() && needs.webkit-weekly-request.result == 'success' && needs.build-storybook.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     # The WebKit interaction legs' image: WebKit and its system libraries are
     # already installed.
@@ -5279,7 +5279,7 @@ jobs:
   firefox-weekly-hover:
     needs: [webkit-weekly-request, build-storybook]
     if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.operation == 'webkit-weekly' && !cancelled() && needs.webkit-weekly-request.result == 'success' && needs.build-storybook.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     # The Playwright image the WebKit legs use: Firefox and its system
     # libraries are already installed.
@@ -5376,7 +5376,7 @@ jobs:
   pr-firefox-hover:
     needs: [room, admission, heavy-ci, build-storybook, interaction-legs]
     if: ${{ github.event_name == 'pull_request' && !github.event.pull_request.draft && (github.event.pull_request.head.repo.full_name == github.repository || contains(github.event.pull_request.labels.*.name, 'ci:run')) && !cancelled() && needs.heavy-ci.outputs.deferred != 'true' && needs.room.outputs.full != 'true' && needs.room.outputs.superseded != 'true' && needs.admission.outputs.full != 'true' && needs.build-storybook.result == 'success' && needs.interaction-legs.outputs.firefox == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     # The Playwright image the WebKit legs use: Firefox and its system
     # libraries are already installed.
@@ -7001,7 +7001,7 @@ jobs:
     needs: [room, admission, heavy-ci, build-storybook]
     if: ${{ (github.event_name != 'pull_request' || !github.event.pull_request.draft && (github.event.pull_request.head.repo.full_name == github.repository || contains(github.event.pull_request.labels.*.name, 'ci:run'))) && (!cancelled() && needs.heavy-ci.outputs.deferred != 'true' && (github.event_name != 'workflow_dispatch' && always() && !cancelled() && needs.room.outputs.full != 'true' && needs.room.outputs.superseded != 'true' && needs.admission.outputs.full != 'true')) }}
     # One core per Playwright worker, as the release contract legs run.
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read

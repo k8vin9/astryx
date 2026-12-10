@@ -119,7 +119,7 @@ jobs:
   build-scenes:
     needs: [gate]
     if: needs.gate.outputs.run == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
@@ -147,7 +147,7 @@ jobs:
 
   measure:
     needs: [build-scenes]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read
