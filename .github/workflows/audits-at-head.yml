@@ -108,7 +108,7 @@ jobs:
   # The admission counter counts this workflow's live jobs.
   room:
     needs: [gate]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 70
     permissions:
       actions: read

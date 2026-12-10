@@ -34,7 +34,7 @@ concurrency:
 jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       # Reads main's runs and their logs.

@@ -45,7 +45,7 @@ jobs:
   main-commit:
     # Its admission wait may outlast a slim job's fifteen-minute cap, so it
     # runs on a standard runner (spec:AST-030 DEC-16).
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 130
     permissions:
       # actions: read lets the admission step count CI's live jobs.
@@ -239,7 +239,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2, 3, 4, 5, 6]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     permissions:
       contents: read
     steps:
@@ -290,7 +290,7 @@ jobs:
         shard: ${{ fromJSON(needs.main-commit.outputs.node-shards || '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]') }}
     # Vitest runs one test file per CPU beyond the first, so the 2-core runner
     # ran this suite one file at a time (~23 min). Four cores give it three.
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     permissions:
       contents: read
     steps:

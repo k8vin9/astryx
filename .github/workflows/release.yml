@@ -309,7 +309,7 @@ jobs:
     name: Verify registry (follow-up 1)
     needs: publish
     if: needs.publish.outputs.verified == 'pending'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     permissions:
       contents: read
@@ -343,7 +343,7 @@ jobs:
     name: Verify registry (follow-up 2, last)
     needs: verify-registry-1
     if: needs.verify-registry-1.outputs.verified == 'pending'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     permissions:
       contents: read
@@ -374,7 +374,7 @@ jobs:
     if: >-
       github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.channel == 'canary')
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     # Dedicated group, independent of the stable group, so this can never
     # cancel or starve a stable dispatch. Never cancel in progress: a canary
     # that has started may already have published some packages, and

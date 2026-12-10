@@ -22,7 +22,7 @@ concurrency:
 jobs:
   version:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 5
     permissions:
       contents: read
@@ -68,7 +68,7 @@ jobs:
   cli-tests:
     needs: version
     name: cli-tests (${{ matrix.shard }}/${{ needs.version.outputs.legs || 6 }})
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 30
     permissions:
       contents: read
@@ -156,7 +156,7 @@ jobs:
 
   pack:
     needs: version
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 30
     permissions:
       contents: read
@@ -179,7 +179,7 @@ jobs:
 
   smoke:
     needs: [version, pack]
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 45
     permissions:
       contents: read
@@ -211,7 +211,7 @@ jobs:
     needs: [version, cli-tests, pack, smoke]
     # Runs after every outcome but a cancel, so a failure is always reported.
     if: always() && !cancelled() && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 5
     permissions:
       contents: read
